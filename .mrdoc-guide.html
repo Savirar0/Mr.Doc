@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mr.Doc | Usage Guide & API Reference</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 17mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #27302a; font: 9.3pt/1.48 "DM Sans", "DejaVu Sans", Arial, sans-serif; }
+  h1, h2, h3 { font-family: "Manrope", "DejaVu Sans", Arial, sans-serif; }
+  h1 { margin: 7mm 0 3mm; font-size: 30pt; line-height: 1.06; letter-spacing: -1.3pt; font-weight: 600; }
+  h2 { margin: 0 0 3mm; font-size: 20pt; line-height: 1.15; letter-spacing: -.5pt; }
+  h3 { margin: 5mm 0 2mm; font-size: 11pt; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 2mm 0 4mm; padding-left: 5mm; }
+  li { margin: 1.1mm 0; }
+  code, pre { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+  code { color: #3e6546; font-size: 8pt; }
+  pre { margin: 2mm 0 4mm; padding: 3mm 3.5mm; overflow-wrap: anywhere; white-space: pre-wrap; border-left: 2px solid #728b73; border-radius: 2mm; background: #f3f5f0; color: #39433a; font-size: 7.3pt; line-height: 1.5; }
+  .brand { display: flex; align-items: center; gap: 2.5mm; color: #29362c; font: 800 17pt/1 "Manrope", "DejaVu Sans", sans-serif; letter-spacing: -1pt; }
+  .mark { width: 9mm; height: 9mm; display: inline-flex; align-items: center; justify-content: center; border-radius: 3mm 3mm 3mm .8mm; color: white; background: #526d57; font-size: 13pt; }
+  .dot { color: #77937b; }
+  .eyebrow { margin-top: 21mm; color: #70816f; font-size: 8pt; font-weight: 700; letter-spacing: 2pt; }
+  .lead { max-width: 145mm; color: #687369; font-size: 12pt; line-height: 1.65; }
+  .cover { min-height: 258mm; position: relative; }
+  .cover-art { position: absolute; right: 3mm; bottom: 26mm; width: 78mm; height: 78mm; border: 1px solid #dfe7dd; border-radius: 50%; }
+  .cover-art:before, .cover-art:after { content: ""; position: absolute; border: 1px solid #dfe7dd; border-radius: 50%; inset: 12mm; }
+  .cover-art:after { inset: 23mm; background: #e8eee6; border: 0; }
+  .cover-cross { position: absolute; z-index: 1; left: 36mm; top: 35mm; width: 16mm; height: 5mm; border-radius: 3mm; background: #718a72; }
+  .cover-cross:after { content: ""; position: absolute; left: 5.5mm; top: -5.5mm; width: 5mm; height: 16mm; border-radius: 3mm; background: #718a72; }
+  .cover-rule { width: 28mm; height: 1px; margin: 9mm 0; background: #9eae9d; }
+  .cover-meta { position: absolute; left: 0; bottom: 19mm; color: #899187; font-size: 8pt; }
+  .cover-meta strong { color: #4a584b; }
+  .page { page-break-before: always; }
+  .section-label { margin-bottom: 2mm; color: #778775; font-size: 7.2pt; font-weight: 700; letter-spacing: 1.5pt; }
+  .intro { max-width: 170mm; margin-bottom: 5mm; color: #747d73; }
+  .callout { margin: 3mm 0 4mm; padding: 3mm 4mm; border-left: 2px solid #849883; background: #f2f5ef; color: #586656; font-size: 8.5pt; }
+  .warning { border-left-color: #bf8a71; background: #fbf3ee; color: #795b4e; }
+  table { width: 100%; margin: 2mm 0 4mm; border-collapse: collapse; font-size: 7.5pt; line-height: 1.35; }
+  th { padding: 2.2mm 2mm; text-align: left; color: #6b796b; background: #f0f3ed; font-size: 6.8pt; letter-spacing: .45pt; text-transform: uppercase; }
+  td { padding: 2.2mm 2mm; vertical-align: top; border-bottom: 1px solid #e9ece6; }
+  tr { page-break-inside: avoid; }
+  .method { display: inline-block; min-width: 11mm; padding: .8mm 1.2mm; border-radius: 1mm; color: #47634b; background: #edf2eb; font: 700 6.8pt "DejaVu Sans Mono", monospace; text-align: center; }
+  .method.post { color: #725d3f; background: #f6f1e7; }
+  .method.delete { color: #87564d; background: #f8ece9; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .card { padding: 3mm 3.5mm; border: 1px solid #e7eae4; border-radius: 2mm; }
+  .card h3 { margin: 0 0 2mm; }
+  .small { color: #798176; font-size: 7.5pt; }
+  .frontend { color: #4f6250; font-weight: 600; }
+  .tight td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="brand"><span class="mark">+</span><span>mr<span class="dot">.</span>doc</span></div>
+  <div class="eyebrow">A LITTLE MORE HUMAN</div>
+  <h1>Care, in<br>good company.</h1>
+  <div class="cover-rule"></div>
+  <p class="lead">A practical guide to setting up Mr.Doc, using the care workspace, and integrating its REST API.</p>
+  <div class="cover-art"><span class="cover-cross"></span></div>
+  <div class="cover-meta"><strong>What’s inside</strong><br>Quick start · Frontend walkthrough · API endpoints · Data fields · Validation & troubleshooting</div>
+</section>
+
+<section class="page">
+  <div class="section-label">01 / GETTING STARTED</div>
+  <h2>Run Mr.Doc locally.</h2>
+  <p class="intro">Mr.Doc is a React/Vite frontend backed by Django REST Framework and PostgreSQL. Start the API and frontend in separate terminals.</p>
+  <h3>1. Prepare PostgreSQL and the backend</h3>
+  <p>Create a PostgreSQL database and a database user with access to it. Then from the repository root:</p>
+  <pre>cd Backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env</pre>
+  <p>Edit <code>Backend/.env</code>. Set a long, unique <code>SECRET_KEY</code>, your database name/user/password, and suitable allowed hosts. <code>DEBUG</code> defaults to false. The app expects the database to already exist.</p>
+  <pre>python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver</pre>
+  <p>The API base is <code>http://127.0.0.1:8000/api</code>; Django admin is <code>http://127.0.0.1:8000/admin/</code>.</p>
+  <h3>2. Start the frontend</h3>
+  <pre>cd Frontend
+cp .env.example .env
+npm install
+npm run dev</pre>
+  <p>Open <code>http://localhost:5173</code>. The frontend’s <code>VITE_API_URL</code> defaults to <code>http://127.0.0.1:8000/api</code>. If you change the frontend origin, add it to backend <code>CORS_ALLOWED_ORIGINS</code>.</p>
+  <div class="callout"><strong>First visit:</strong> Choose “Create an account”, enter a name, email and password, then the app signs in and opens the practice workspace. The password is checked against Django’s configured password validators.</div>
+  <h3>Where your data goes</h3>
+  <ul>
+    <li>Patients belong to the account that created them; another user cannot list or open those patient records.</li>
+    <li>The doctor directory is shared for viewing by signed-in users. The creator can update or delete their own doctor records.</li>
+    <li>Care connections belong to the patient owner. A patient can be connected only to a doctor visible in the directory.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <div class="section-label">02 / USING THE WORKSPACE</div>
+  <h2>A calmer care desk.</h2>
+  <p class="intro">After signing in, use the left navigation to move between the overview, patient records, doctor directory, and care connections.</p>
+  <table>
+    <thead><tr><th>Screen</th><th>What you can do</th><th>Frontend behavior / API</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Overview</strong></td><td>See patient, doctor and connection counts; review recently added patients; jump to the next useful action.</td><td class="frontend">Loads all three collections when the workspace opens: GET <code>/patients/</code>, <code>/doctors/</code>, and <code>/mappings/</code>.</td></tr>
+      <tr><td><strong>Patients</strong></td><td>Add, edit, search, or delete patients. Optional details include contact, date of birth, gender, address and medical notes.</td><td class="frontend">List/search uses the loaded patient collection. Create uses POST; edit uses PUT <code>/patients/&lt;id&gt;/</code>; delete uses DELETE. “Assign a doctor” opens the connection form.</td></tr>
+      <tr><td><strong>Doctors</strong></td><td>Browse/search the directory; add or edit a doctor’s specialty and contact details; delete your own unconnected doctor.</td><td class="frontend">Uses GET/POST <code>/doctors/</code>; edit and delete use <code>/doctors/&lt;id&gt;/</code>. Deleting a doctor who still has connections is rejected by the API.</td></tr>
+      <tr><td><strong>Care connections</strong></td><td>See each patient paired with a doctor and their specialty; remove a connection.</td><td class="frontend">Create uses POST <code>/mappings/</code>; list is loaded from GET <code>/mappings/</code>; remove calls DELETE <code>/mappings/&lt;mapping-id&gt;/</code>.</td></tr>
+      <tr><td><strong>Sign in / register</strong></td><td>Create an account or sign in with email and password.</td><td class="frontend">POST <code>/auth/register/</code> then POST <code>/auth/login/</code>. Tokens are stored in browser local storage; expired access tokens are refreshed automatically.</td></tr>
+    </tbody>
+  </table>
+  <h3>Typical workflow</h3>
+  <ol>
+    <li>Create your account and sign in.</li>
+    <li>Add a patient from Overview or Patients. Enter only the details you need.</li>
+    <li>Add a doctor in Doctors, or use an existing doctor from the shared directory.</li>
+    <li>Choose “Make a connection”, select a patient and doctor, and save.</li>
+    <li>Review connections in Care connections. Remove a connection before deleting a doctor associated with it.</li>
+  </ol>
+  <div class="callout warning"><strong>Clinical data:</strong> Medical notes are stored as ordinary application records. This project is not represented as a certified medical-record system. Use appropriate deployment security, access controls, retention policies, and legal/privacy review before entering real patient data.</div>
+  <p class="small">On small screens, use the menu button to open navigation. Search filters the currently loaded list; it does not make server-side search requests.</p>
+</section>
+
+<section class="page">
+  <div class="section-label">03 / API REFERENCE · AUTH & PATIENTS</div>
+  <h2>Endpoints, with examples.</h2>
+  <p class="intro">All API paths below are relative to <code>http://127.0.0.1:8000/api</code>. JSON is used for request and response bodies unless the status is 204.</p>
+  <h3>Authentication</h3>
+  <table class="tight">
+    <thead><tr><th>Method & path</th><th>Access</th><th>Request body</th><th>Purpose / response</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method post">POST</span><br><code>/auth/register/</code></td><td>Public</td><td><code>{ "name": "...", "email": "...", "password": "..." }</code></td><td>Create user; returns <code>id</code>, <code>name</code>, <code>email</code> (201). Frontend registration then calls login.</td></tr>
+      <tr><td><span class="method post">POST</span><br><code>/auth/login/</code></td><td>Public</td><td><code>{ "email": "...", "password": "..." }</code></td><td>Returns <code>access</code>, <code>refresh</code>, and <code>user</code>. Access lasts 30 minutes; refresh lasts 7 days by default.</td></tr>
+      <tr><td><span class="method post">POST</span><br><code>/auth/refresh/</code></td><td>Refresh token</td><td><code>{ "refresh": "&lt;refresh-token&gt;" }</code></td><td>Returns a fresh access token. The frontend calls this after a protected request returns 401.</td></tr>
+    </tbody>
+  </table>
+  <h3>Using JWT</h3>
+  <p>For protected endpoints, send this header. Do not send the refresh token as the bearer credential.</p>
+  <pre>Authorization: Bearer &lt;access-token&gt;
+Content-Type: application/json</pre>
+  <h3>Patient records</h3>
+  <table class="tight">
+    <thead><tr><th>Method & path</th><th>Purpose</th><th>Frontend use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method">GET</span> <code>/patients/</code></td><td>List only the signed-in user’s patients. Paginated response: <code>count</code>, <code>next</code>, <code>previous</code>, <code>results</code>.</td><td>Overview, Patients screen and local search.</td></tr>
+      <tr><td><span class="method post">POST</span> <code>/patients/</code></td><td>Create patient for the signed-in user (201).</td><td>“Add a patient” form.</td></tr>
+      <tr><td><span class="method">GET</span> <code>/patients/&lt;id&gt;/</code></td><td>Retrieve an owned patient; other owners receive 404.</td><td>Available API endpoint; the current UI uses its loaded list instead of a separate detail fetch.</td></tr>
+      <tr><td><span class="method">PUT / PATCH</span> <code>/patients/&lt;id&gt;/</code></td><td>Replace or partially update an owned patient.</td><td>Edit form sends PUT with all patient form fields.</td></tr>
+      <tr><td><span class="method delete">DELETE</span> <code>/patients/&lt;id&gt;/</code></td><td>Delete an owned patient; associated connections are removed with it.</td><td>Delete action on Patients screen.</td></tr>
+    </tbody>
+  </table>
+  <pre>POST /api/patients/
+{
+  "name": "Jamie Parker",
+  "email": "jamie@example.com",
+  "phone": "+1 555 0100",
+  "date_of_birth": "1987-04-12",
+  "gender": "prefer_not_to_say",
+  "address": "12 Cedar Lane",
+  "medical_history": "Seasonal allergies"
+}</pre>
+</section>
+
+<section class="page">
+  <div class="section-label">04 / API REFERENCE · DOCTORS & CONNECTIONS</div>
+  <h2>Build the care team.</h2>
+  <h3>Doctors</h3>
+  <table class="tight">
+    <thead><tr><th>Method & path</th><th>Purpose</th><th>Frontend use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method">GET</span> <code>/doctors/</code></td><td>List the shared doctor directory (paginated).</td><td>Overview counts, Doctors screen, and doctor selector on the connection form.</td></tr>
+      <tr><td><span class="method post">POST</span> <code>/doctors/</code></td><td>Create a doctor owned by current user (201).</td><td>“Add a doctor” form.</td></tr>
+      <tr><td><span class="method">GET</span> <code>/doctors/&lt;id&gt;/</code></td><td>Read a doctor in the shared directory.</td><td>Available API endpoint; UI renders directory data from GET list.</td></tr>
+      <tr><td><span class="method">PUT / PATCH</span> <code>/doctors/&lt;id&gt;/</code></td><td>Update only a doctor created by current user.</td><td>Edit doctor form uses PUT.</td></tr>
+      <tr><td><span class="method delete">DELETE</span> <code>/doctors/&lt;id&gt;/</code></td><td>Delete only a doctor created by current user; blocked while connections exist.</td><td>Delete action on doctor card; first remove the doctor’s connections.</td></tr>
+    </tbody>
+  </table>
+  <pre>POST /api/doctors/
+{
+  "name": "Morgan Patel",
+  "specialization": "Family medicine",
+  "email": "morgan@example.com",
+  "phone": "+1 555 0102",
+  "years_experience": 12
+}</pre>
+  <h3>Patient–doctor mappings</h3>
+  <table class="tight">
+    <thead><tr><th>Method & path</th><th>Purpose / response</th><th>Frontend use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method">GET</span> <code>/mappings/</code></td><td>List mappings for patients owned by current user (paginated).</td><td>Overview connection count and Care connections screen.</td></tr>
+      <tr><td><span class="method post">POST</span> <code>/mappings/</code></td><td>Create a connection using patient and doctor IDs (201). Duplicate pairs and other users’ patients are rejected.</td><td>Connection form submits patient and doctor selections.</td></tr>
+      <tr><td><span class="method">GET</span> <code>/mappings/&lt;patient-id&gt;/</code></td><td>List connections for that owned patient; returns a JSON array, not a paginated wrapper.</td><td>Endpoint exists; current screens use the collection endpoint.</td></tr>
+      <tr><td><span class="method delete">DELETE</span> <code>/mappings/&lt;mapping-id&gt;/</code></td><td>Remove that mapping if its patient belongs to current user (204).</td><td>Remove button on a Care connections card.</td></tr>
+    </tbody>
+  </table>
+  <pre>POST /api/mappings/
+{ "patient": 3, "doctor": 7 }
+
+201 response includes mapping id, patient_name, doctor_details
+(doctor profile), and created_at.</pre>
+  <div class="callout warning"><strong>Route detail:</strong> The assignment uses one numeric route for two operations. In this implementation, GET <code>/mappings/&lt;number&gt;/</code> treats the number as a patient ID; DELETE treats it as a mapping ID. The React UI uses GET <code>/mappings/</code> and DELETE with a mapping ID.</div>
+</section>
+
+<section class="page">
+  <div class="section-label">05 / DATA, VALIDATION & SUPPORT</div>
+  <h2>Field guide.</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Patient fields</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td><code>name</code></td><td>Required; up to 150 characters.</td></tr>
+          <tr><td><code>email</code>, <code>phone</code></td><td>Optional contact details.</td></tr>
+          <tr><td><code>date_of_birth</code></td><td>Optional ISO date (<code>YYYY-MM-DD</code>); cannot be in the future.</td></tr>
+          <tr><td><code>gender</code></td><td>Optional: <code>female</code>, <code>male</code>, <code>non_binary</code>, <code>prefer_not_to_say</code>.</td></tr>
+          <tr><td><code>address</code>, <code>medical_history</code></td><td>Optional text.</td></tr>
+          <tr><td><code>created_at</code>, <code>updated_at</code></td><td>Read-only server timestamps.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Doctor fields</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td><code>name</code></td><td>Required; up to 150 characters (without “Dr.” prefix in the data).</td></tr>
+          <tr><td><code>specialization</code></td><td>Required; up to 120 characters.</td></tr>
+          <tr><td><code>email</code>, <code>phone</code></td><td>Optional contact details.</td></tr>
+          <tr><td><code>years_experience</code></td><td>Integer from 0 to 80; defaults to 0.</td></tr>
+          <tr><td><code>created_at</code></td><td>Read-only server timestamp.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Mapping response fields</h3>
+  <p>Mapping create input takes <code>patient</code> and <code>doctor</code> integer IDs. Responses contain <code>id</code>, <code>patient_name</code>, nested <code>doctor_details</code>, and <code>created_at</code>. The relation IDs are accepted for writes and are not included as output fields.</p>
+  <h3>Errors and expected behavior</h3>
+  <table class="tight">
+    <thead><tr><th>Status</th><th>Meaning</th><th>Typical cause</th></tr></thead>
+    <tbody>
+      <tr><td><strong>201</strong></td><td>Created successfully.</td><td>Registration, patient/doctor creation, or mapping assignment.</td></tr>
+      <tr><td><strong>204</strong></td><td>Deleted successfully; response body is empty.</td><td>Patient, doctor, or mapping deletion.</td></tr>
+      <tr><td><strong>400</strong></td><td>Validation failed.</td><td>Missing/invalid fields, future birth date, duplicate connection, invalid experience, or deleting a connected doctor.</td></tr>
+      <tr><td><strong>401</strong></td><td>Authentication required/expired.</td><td>Missing token or expired/invalid JWT. Frontend tries the refresh token, then returns to signed-out state if refresh fails.</td></tr>
+      <tr><td><strong>404</strong></td><td>Record not found in the accessible scope.</td><td>Unknown ID or a patient/mapping not owned by current user.</td></tr>
+    </tbody>
+  </table>
+  <h3>Useful checks</h3>
+  <pre># Backend API tests (SQLite in-memory test settings)
+cd Backend
+python manage.py test healthcare --settings=config.test_settings
+
+# Frontend production build
+cd Frontend
+npm run build</pre>
+  <p class="small">The application’s configured database remains PostgreSQL; SQLite is used only by the documented isolated backend test command. For PostgreSQL-backed tests, use a database account with permission to create a test database.</p>
+</section>
+</body>
+</html>
