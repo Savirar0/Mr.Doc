@@ -1,4 +1,4 @@
-# Mr.Doc
+# Mr.Doc (This is an Assignment/Practice project only)
 
 Mr.Doc is a healthcare practice workspace with a React frontend and a Django REST API. It helps an authenticated account manage its patients, browse the shared doctor directory, and connect doctors with patients.
 
