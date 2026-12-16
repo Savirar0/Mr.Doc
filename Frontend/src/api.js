@@ -63,3 +63,18 @@ export async function request(path, { method = "GET", body, token, onTokenChange
 export function listFrom(data) {
   return Array.isArray(data) ? data : data?.results || [];
 }
+
+export async function listAll(path, options) {
+  let data = await request(path, options);
+  if (Array.isArray(data)) return data;
+
+  const items = [...listFrom(data)];
+  while (data?.next) {
+    const page = new URL(data.next).searchParams.get("page");
+    if (!page) throw new Error("The API returned an invalid pagination link.");
+    const separator = path.includes("?") ? "&" : "?";
+    data = await request(`${path}${separator}page=${encodeURIComponent(page)}`, options);
+    items.push(...listFrom(data));
+  }
+  return items;
+}

@@ -18,7 +18,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Update `Backend/.env` with a strong `SECRET_KEY` and the credentials for a PostgreSQL database you have created. The application does not create PostgreSQL databases automatically.
+Update `Backend/.env` with a unique, long `SECRET_KEY` and the credentials for a PostgreSQL database you have created. For example, generate a key with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. The application does not create PostgreSQL databases automatically. Keep `DEBUG=False` outside local development; set `SECURE_SSL_REDIRECT=True` when serving behind HTTPS.
 
 ```bash
 python manage.py migrate
@@ -42,9 +42,11 @@ All paths are prefixed with `/api`.
 | GET, POST | `/doctors/` | JWT | List the shared doctor directory or add a doctor |
 | GET, PUT, PATCH, DELETE | `/doctors/<id>/` | JWT | Read a doctor; only its creator may update or delete it |
 | GET, POST | `/mappings/` | JWT | List the signed-in user's connections or assign a doctor |
-| GET, DELETE | `/mappings/<patient_id-or-mapping_id>/` | JWT | GET lists doctors for an owned patient; DELETE removes an owned mapping by its mapping ID |
+| GET, DELETE | `/mappings/<id>/` | JWT | GET treats `<id>` as an owned patient ID and lists its doctor connections; DELETE treats `<id>` as a mapping ID and removes that owned connection |
 
 Pass tokens as `Authorization: Bearer <access>`. Patient records and care mappings are scoped to their owner. Duplicate patient-doctor assignments are rejected.
+
+Registration and login are rate limited to 5 requests per hour and 10 requests per minute, respectively. Django REST Framework's default local-memory cache makes these limits process-local; use a shared cache backend when deploying multiple application workers. List responses are paginated in batches of 100; the frontend follows all pages so its counts, search, and records are complete.
 
 ### Backend tests
 

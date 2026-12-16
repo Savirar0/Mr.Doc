@@ -26,7 +26,7 @@ import {
   UsersRound,
   X,
 } from "lucide-react";
-import { listFrom, request } from "./api.js";
+import { listAll, request } from "./api.js";
 
 const emptyPatient = {
   name: "",
@@ -227,13 +227,13 @@ function App() {
     try {
       const options = { token, onTokenChange: setAccessToken };
       const [patientData, doctorData, mappingData] = await Promise.all([
-        request("/patients/", options),
-        request("/doctors/", options),
-        request("/mappings/", options),
+        listAll("/patients/", options),
+        listAll("/doctors/", options),
+        listAll("/mappings/", options),
       ]);
-      setPatients(listFrom(patientData));
-      setDoctors(listFrom(doctorData));
-      setMappings(listFrom(mappingData));
+      setPatients(patientData);
+      setDoctors(doctorData);
+      setMappings(mappingData);
     } catch (reason) {
       setError(reason.message);
     } finally {

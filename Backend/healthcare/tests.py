@@ -1,3 +1,4 @@
+from django.core.cache import cache
 from rest_framework import status
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import AccessToken
@@ -35,6 +36,30 @@ class HealthcareApiTests(APITestCase):
         self.assertIn("refresh", response.data)
         self.assertEqual(response.data["user"]["name"], "New User")
 
+    def test_registration_is_rate_limited(self):
+        cache.clear()
+        responses = [
+            self.client.post(
+                "/api/auth/register/",
+                {
+                    "name": f"New User {index}",
+                    "email": f"new-{index}@example.com",
+                    "password": "SecurePass!234",
+                },
+            )
+            for index in range(6)
+        ]
+        self.assertTrue(
+            all(
+                response.status_code == status.HTTP_201_CREATED
+                for response in responses[:5]
+            )
+        )
+        self.assertEqual(
+            responses[5].status_code, status.HTTP_429_TOO_MANY_REQUESTS
+        )
+        cache.clear()
+
     def test_patient_records_are_scoped_to_the_owner(self):
         response = self.client.post(
             "/api/patients/",
@@ -52,6 +77,20 @@ class HealthcareApiTests(APITestCase):
         self.assertEqual(
             self.client.get("/api/patients/2/").status_code, status.HTTP_404_NOT_FOUND
         )
+
+    def test_patient_list_exposes_all_pages(self):
+        Patient.objects.bulk_create(
+            [Patient(user=self.user, name=f"Patient {index}") for index in range(101)]
+        )
+
+        first_page = self.client.get("/api/patients/")
+        second_page = self.client.get("/api/patients/?page=2")
+
+        self.assertEqual(first_page.data["count"], 101)
+        self.assertEqual(len(first_page.data["results"]), 100)
+        self.assertIsNotNone(first_page.data["next"])
+        self.assertEqual(len(second_page.data["results"]), 1)
+        self.assertIsNone(second_page.data["next"])
 
     def test_patient_date_of_birth_cannot_be_in_the_future(self):
         response = self.client.post(
@@ -105,6 +144,30 @@ class HealthcareApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertTrue(Doctor.objects.filter(pk=doctor.id).exists())
         self.assertEqual(PatientDoctorMapping.objects.count(), 1)
+
+    def test_doctor_directory_is_readable_but_writes_are_owner_only(self):
+        doctor = Doctor.objects.create(
+            user=self.user, name="Taylor Bell", specialization="Neurology"
+        )
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(self.other_user)}"
+        )
+
+        self.assertEqual(self.client.get("/api/doctors/").data["count"], 1)
+        self.assertEqual(
+            self.client.get(f"/api/doctors/{doctor.id}/").status_code,
+            status.HTTP_200_OK,
+        )
+        self.assertEqual(
+            self.client.patch(
+                f"/api/doctors/{doctor.id}/", {"name": "Edited by another user"}
+            ).status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
+        self.assertEqual(
+            self.client.delete(f"/api/doctors/{doctor.id}/").status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
 
     def test_healthcare_endpoints_require_authentication(self):
         self.client.credentials()

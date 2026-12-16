@@ -1,3 +1,4 @@
+from django.db import IntegrityError
 from rest_framework import generics, permissions, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -17,6 +18,7 @@ from .serializers import (
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_scope = "auth_register"
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -28,6 +30,7 @@ class RegisterView(generics.CreateAPIView):
 class LoginView(TokenObtainPairView):
     serializer_class = EmailTokenObtainPairSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_scope = "auth_login"
 
 
 class PatientListCreateView(generics.ListCreateAPIView):
@@ -79,6 +82,14 @@ class MappingListCreateView(generics.ListCreateAPIView):
 
     def get_queryset(self):
         return PatientDoctorMapping.objects.filter(patient__user=self.request.user)
+
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except IntegrityError as exc:
+            raise ValidationError(
+                {"doctor": "This doctor is already assigned to this patient."}
+            ) from exc
 
 
 class PatientMappingsView(generics.GenericAPIView):
